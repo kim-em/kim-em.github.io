@@ -27,6 +27,7 @@ the Lean language for automation, and the Lean kernel for reliable verification.
 
 Posts:
 
+* [The smooth 4d Poincaré conjecture is apparently false!](/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/) — the proof uses lasagna modules; there is no Lean proof of the lasagna algebra approach yet, so here's a repository with a blueprint.
 * [The Riemann hypothesis: what next for Lean?](/blog/2026-11-21-the-riemann-hypothesis-what-next-for-lean/) — understanding the proof, adopting the repository, and bringing its mathematics into Mathlib and Tau Ceti.
 * [An error in the Isabelle/HOL formalization of sheaves](/blog/2026-11-16-an-error-in-the-isabellehol-formalization-of-sheaves/) — the AFP sheaf axioms accept a presheaf that fails gluing; the repair is small.
 * [Computational permutation groups in Lean](/blog/2026-11-12-computational-permutation-groups-in-lean/) — Hex now has a `perm_group` tactic, which uses the Schreier–Sims algorithm to answer questions about permutation groups.

@@ -18,6 +18,7 @@ import Site.Blog.GraphIso
 import Site.Blog.Sheaves
 import Site.Blog.PermGroup
 import Site.Blog.RiemannHypothesis
+import Site.Blog.ExoticS4
 
 open Verso Genre Blog Site Syntax
 
@@ -25,6 +26,7 @@ def mySite : Site := site Site.FrontPage /
   static "papers" ← "papers"
   static "figures" ← "figures"
   "blog" Site.Blog with
+    Site.Blog.ExoticS4
     Site.Blog.RiemannHypothesis
     Site.Blog.Sheaves
     Site.Blog.PermGroup

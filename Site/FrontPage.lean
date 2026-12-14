@@ -27,6 +27,7 @@ the Lean language for automation, and the Lean kernel for reliable verification.
 
 Posts:
 
+* [Floating point, bit for bit](/blog/2026-12-14-floating-point-bit-for-bit/) — `lean-hardware-float` is a bit-exact specification of x86-64 and AArch64 floating point, and it lets CompCert4Lean drop its 51,000-line Flocq translation.
 * [The smooth 4d Poincaré conjecture is apparently false!](/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/) — the proof uses lasagna modules; there is no Lean proof of the lasagna algebra approach yet, so here's a repository with a blueprint.
 * [The Riemann hypothesis: what next for Lean?](/blog/2026-11-21-the-riemann-hypothesis-what-next-for-lean/) — understanding the proof, adopting the repository, and bringing its mathematics into Mathlib and Tau Ceti.
 * [An error in the Isabelle/HOL formalization of sheaves](/blog/2026-11-16-an-error-in-the-isabellehol-formalization-of-sheaves/) — the AFP sheaf axioms accept a presheaf that fails gluing; the repair is small.

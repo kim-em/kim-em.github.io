@@ -20,6 +20,7 @@ import Site.Blog.PermGroup
 import Site.Blog.RiemannHypothesis
 import Site.Blog.ExoticS4
 import Site.Blog.HardwareFloat
+import Site.Blog.AsmExtern
 
 open Verso Genre Blog Site Syntax
 
@@ -28,6 +29,7 @@ def mySite : Site := site Site.FrontPage /
   static "figures" ← "figures"
   "blog" Site.Blog with
     Site.Blog.HardwareFloat
+    Site.Blog.AsmExtern
     Site.Blog.ExoticS4
     Site.Blog.RiemannHypothesis
     Site.Blog.Sheaves

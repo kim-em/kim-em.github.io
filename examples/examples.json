@@ -114,5 +114,17 @@
     "mathlibCache": true,
     "env": [],
     "depBuildCache": ""
+  },
+  {
+    "name": "asm_extern",
+    "dir": "examples/asm_extern",
+    "modules": [
+      "AsmExternExamples"
+    ],
+    "suppressNamespaces": "",
+    "aptPackages": [],
+    "mathlibCache": false,
+    "env": [],
+    "depBuildCache": "examples/asm_extern/.lake/packages/*/.lake/build"
   }
 ]

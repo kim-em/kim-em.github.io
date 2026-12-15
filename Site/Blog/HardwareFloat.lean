@@ -34,11 +34,14 @@ There's also a [Verso manual](https://kim-em.github.io/lean-hardware-float/).
 
 The architecture-neutral core is defined once over `Rat`. Each architecture
 plugs in a policy: its NaN rules, tininess detection and flushing behaviour.
-There are `@[csimp]` lemmas for fast integer implementations at run time.
+There are `@[csimp]` lemmas for fast implementations at run time: binary32
+and binary64 arithmetic runs on the host FPU via core's `Float` and `Float32`,
+falling back to integer code for NaNs.
 The library is tested on AMD EPYC
 and Graviton4 machines, and against Berkeley TestFloat and glibc. We also
-prove that at the default control registers it agrees, up to NaN
-canonicalisation, with core's new `Float` model.
+build on core's new `Float` model types, and prove that at the default control
+registers the library agrees with core's `Float` model, up to NaN
+canonicalisation.
 
 # Removing Flocq from CompCert4Lean
 
@@ -58,6 +61,6 @@ that with `lean-hardware-float`:
 - the Flocq translation and its supporting files are deleted, about 84,000
   lines.
 
-The compiler's output is byte-identical on all the test files. Float operations are now about 15–375× faster.
+The compiler's output is byte-identical on all the test files. Float operations are now about 15–2,900× faster.
 (Although to be clear floats were never a bottleneck in CompCert4Lean.)
 

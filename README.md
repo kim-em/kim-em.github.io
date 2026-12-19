@@ -62,6 +62,15 @@ from the manifest, but a bare `lake build` in `examples/zip` needs it too.
 export ZLIB_LDFLAGS=-lz
 ```
 
+Lean toolchain
+--------------
+
+The site itself (`lean-toolchain` at the root) tracks stable Lean releases; it
+does not follow release candidates. Kim's toolchain-bump agent bumps it, once
+both Verso and verso-web-components have tagged a release for the new version.
+The `examples/*` projects stay on their own toolchains and are not bumped with
+the site.
+
 Layout
 ------
 

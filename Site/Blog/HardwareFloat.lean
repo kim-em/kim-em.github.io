@@ -43,6 +43,18 @@ build on core's new `Float` model types, and prove that at the default control
 registers the library agrees with core's `Float` model, up to NaN
 canonicalisation.
 
+It also covers C's `long double` on both targets. On x86-64 that is the x87
+80-bit extended format, specified under the full x87 control word: rounding
+control, precision control (so the double rounding you get from x87 code
+compiled for `double`), and unmasked exceptions. It is tested on the EPYC
+under 156 control words. On AArch64, `long double` is binary128 implemented
+in software by the C runtime. We wrote its policy from black-box observation
+and test it on Graviton4 against the C library's own arithmetic, `strtold`
+and `printf`.
+
+The first release is
+[`v4.38.0-rc2-patch1`](https://github.com/kim-em/lean-hardware-float/releases/tag/v4.38.0-rc2-patch1).
+
 # Removing Flocq from CompCert4Lean
 
 [CompCert4Lean](https://github.com/fanlong/compcert4lean), a Lean port of the

@@ -21,6 +21,7 @@ import Site.Blog.RiemannHypothesis
 import Site.Blog.ExoticS4
 import Site.Blog.HardwareFloat
 import Site.Blog.AsmExtern
+import Site.Blog.NautyVerified
 
 open Verso Genre Blog Site Syntax
 
@@ -28,6 +29,7 @@ def mySite : Site := site Site.FrontPage /
   static "papers" ← "papers"
   static "figures" ← "figures"
   "blog" Site.Blog with
+    Site.Blog.NautyVerified
     Site.Blog.HardwareFloat
     Site.Blog.AsmExtern
     Site.Blog.ExoticS4

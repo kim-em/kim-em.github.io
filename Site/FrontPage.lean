@@ -27,6 +27,7 @@ the Lean language for automation, and the Lean kernel for reliable verification.
 
 Posts:
 
+* [Optimizing C libraries using Lean](/blog/2026-12-22-optimizing-c-libraries-using-lean/) — nauty's C is proved to compute exactly what HexGraphIso computes, and those proofs let AI agents speed it up: 3.2× on dense graphs, in proved assembly.
 * [Programming languages are dead! Long live Lean & Assembly](/blog/2026-12-15-programming-languages-are-dead-long-live-lean--assembly/) — `@[asm_extern]` replaces a Lean function's compiled code with assembly proved to implement it, which makes a harness for asking an AI for fast, verified assembly.
 * [Floating point, bit for bit](/blog/2026-12-14-floating-point-bit-for-bit/) — `lean-hardware-float` is a bit-exact specification of x86-64 and AArch64 floating point, and it lets CompCert4Lean drop its 51,000-line Flocq translation.
 * [The smooth 4d Poincaré conjecture is apparently false!](/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/) — the proof uses lasagna modules; there is no Lean proof of the lasagna algebra approach yet, so here's a repository with a blueprint.

@@ -21,9 +21,11 @@ date := {year := 2026, month := 5, day := 13}
 categories := [Site.tactics, Site.lean]
 %%%
 
+_Update (2026-12-22): thanks to some ideas from Chris Walton, this library no longer depends on external C libraries, and is pure Lean. The blog post below has been updated to reflect this._
+
 I've put together an `sos` tactic: a sum-of-squares decision procedure for nonlinear real arithmetic, closely following [John Harrison's implementation](https://link.springer.com/chapter/10.1007/978-3-540-74591-4_9) in HOL Light. It closes a range of polynomial-inequality goals over the reals that we don't otherwise have good tactics for.
 
-Every example below is elaborated by Lean when this page is built — the tactic really runs, CSDP and all.
+Every example below is elaborated by Lean when this page is built — the tactic really runs, numerical solver and all.
 
 # What it does
 
@@ -61,14 +63,13 @@ example : ∀ n : ℕ, n ≤ n * n := by sos
 
 # How it works
 
-End to end: reify the goal, encode a semidefinite program, call [CSDP](https://github.com/coin-or/Csdp), round the floating-point Gram matrix back to rationals, decompose it via LDLᵀ plus Lagrange's four-square identity, and dispatch the matching verifier-soundness lemma. The rounding regime — try small integers first, then some powers of two — is lifted straight from Harrison's HOL Light code. I tried some variations, but none of them were justified by the test suite, so I reverted to copying Harrison exactly.
+End to end: reify the goal, encode a semidefinite program, solve it with an interior-point method written in Lean, round the floating-point Gram matrix back to rationals, decompose it via LDLᵀ plus Lagrange's four-square identity, and dispatch the matching verifier-soundness lemma. Following ideas from Chris Walton's SOSLean, the solver looks for a point strictly inside the feasible set and rounds that, rather than a point on its boundary, which rarely survives rounding.
 
 # What it is not (yet)
 
 Treat this as a prototype. It's not ready to become Mathlib PRs, let alone a `grind` plugin, because:
 
-- It depends on [`csdp-ffi`](https://github.com/leanprover/csdp-ffi), an FFI wrapper around the CSDP library. We'd need to decide whether that's a Mathlib dependency or a runtime-only one (with Mathlib committing only witnesses produced by `sos?`).
-- It depends on a computable multivariable-polynomial library, `CompPoly`, which itself depends on Mathlib.
+- It depends on a computable multivariable-polynomial library, [`hex-mv-poly`](https://github.com/leanprover/hex-mv-poly), which isn't in Mathlib.
 - The code still needs cleanup and review.
 
 None of that changes what it can prove today, which is already more than I expected when I started.
@@ -82,4 +83,4 @@ git = "https://github.com/leanprover/sos"
 rev = "main"
 ```
 
-Then `import SOS` and use `by sos`. You'll need the system BLAS/LAPACK runtime installed; see [the README](https://github.com/leanprover/sos) for the full showcase and native-dependency notes. There's also `sos?`, which prints the certificate it found so you can commit the witness directly instead of re-running the solver.
+Then `import SOS` and use `by sos`; see [the README](https://github.com/leanprover/sos) for the full showcase. There's also `sos?`, which prints the certificate it found so you can commit the witness directly instead of re-running the solver.

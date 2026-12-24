@@ -19,10 +19,7 @@
     ],
     "suppressNamespaces": "",
     "aptPackages": [
-      "build-essential",
-      "liblapack-dev",
-      "libblas-dev",
-      "gfortran"
+      "build-essential"
     ],
     "mathlibCache": true,
     "env": [],
